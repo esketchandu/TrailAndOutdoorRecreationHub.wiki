@@ -229,7 +229,7 @@ The schema follows a few key principles:
 
 ### Performance Considerations
 
-We've added indexes on:
+I have added indexes on:
 - **Search fields** (usernames, trail names) for quick lookups
 - **Foreign keys** for efficient joins
 - **Timestamps** for sorting by recent activity
