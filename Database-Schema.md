@@ -86,7 +86,7 @@ The schema follows a few key principles:
 | rating | integer | Star rating from 1 (awful) to 5 (amazing) - required |
 | title | varchar(200) | Review headline like "Perfect Fall Hike!" |
 | content | text | The full review story (required) |
-| hiked_date | date | When they actually hiked it (required - no armchair reviews!) |
+| hiked_date | date | When they actually hiked it|
 | weather_condition | varchar(50) | What was the weather? sunny, cloudy, rainy, or snowy |
 | trail_condition | varchar(50) | Trail status: excellent, good, muddy, icy, or poor |
 | crowd_level | varchar(20) | How busy was it? empty, light, moderate, or crowded |
