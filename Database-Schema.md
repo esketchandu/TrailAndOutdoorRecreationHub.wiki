@@ -71,7 +71,7 @@ The schema follows a few key principles:
 | parking_info | text | Where to park, fees, and tips |
 | created_by | integer | User who added this trail (foreign key to users) |
 | avg_rating | float | Average star rating (calculated from reviews, starts at 0) |
-| total_reviews | integer | Number of reviews (cached for performance) |
+| total_reviews | integer | Number of reviews |
 | created_at | timestamp | When the trail was added (indexed for "newest trails") |
 | updated_at | timestamp | Last modification date |
 
