@@ -4,6 +4,11 @@
 
 The Trail Hub database is designed to power a community-driven platform where outdoor enthusiasts can discover, share, and explore hiking trails together. Think of it as a social network meets GPS tracker meets trail guidebook - all rolled into one.
 
+## Database Schema Diagram
+
+*Entity Relationship Diagram showing all tables and their relationships*
+![Database Schema Diagram](https://github.com/user-attachments/assets/4fc5233a-8215-4073-8803-715e9b722186)
+
 ### What This Database Does
 
 The database structure supports six core features that make the Trail Hub special:
