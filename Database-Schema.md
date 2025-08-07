@@ -246,5 +246,3 @@ I have added indexes on:
 - **Foreign keys** ensure data consistency (can't review a non-existent trail)
 - **Not null constraints** on critical fields (every trail needs a name and route)
 - **Application-level validation** for ratings (1-5) and status values
-
-This schema is designed to grow with your community while keeping the initial implementation manageable. Start simple, ship it, and enhance based on real user feedback!
