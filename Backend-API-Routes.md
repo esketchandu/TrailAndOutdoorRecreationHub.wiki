@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document outlines all the API endpoints for the Trail & Outdoor Recreation Hub backend built with Flask and Python. The API follows RESTful conventions and supports full CRUD operations for trails, reviews, points of interest, trip plans, hazards and photos. All endpoints return JSON responses and use standard HTTP status codes.
+This document outlines all the API endpoints for the Trail & Outdoor Recreation Hub backend built with Flask and Python. The API follows RESTful conventions and supports full CRUD operations for trails, reviews, points of interest, and trip plans. All endpoints return JSON responses and use standard HTTP status codes.
 
 **Base URL:** `http://localhost:5000/api`
 
@@ -1985,3 +1985,92 @@ Associates a photo with a hazard report.
 - **409 Conflict** - Duplicate resource (e.g., user already reviewed trail)
 - **413 Payload Too Large** - File size exceeds limit
 - **500 Internal Server Error** - Server errors
+
+---
+
+## API Structure Overview
+
+### Authentication Routes (4 endpoints)
+- **Signup, Login, Logout, and Session management** - Complete user authentication flow
+- **JWT token-based authentication** - Secure, stateless authentication using Bearer tokens
+- **User hiking levels** - Track experience from beginner to expert
+
+### Trail Routes (5 endpoints)
+- **Full CRUD operations** - Create, read, update, and delete trails
+- **Spatial data support with GeoJSON** - Store and retrieve GPS trail routes
+- **Advanced filtering** - By difficulty, length, region, and geographic bounds
+- **Permission-based editing** - Only trail creators or admins can modify/delete
+
+### Review Routes (5 endpoints)
+- **One review per user per trail** - Enforced uniqueness to prevent spam
+- **Comprehensive trail conditions** - Weather, trail state, and crowd levels
+- **Community features** - Helpful count for quality reviews
+- **GPS verification flag** - Ready for future location-based verification
+
+### Points of Interest Routes (5 endpoints)
+- **7 different POI types** - Viewpoints, waterfalls, campsites, water sources, parking, warnings, junctions
+- **Flexible amenities using JSON** - Adaptable to different POI types without schema changes
+- **Distance tracking** - Know how far each POI is from the trailhead
+- **Seasonal information** - Important details about accessibility throughout the year
+
+### Trip Plan Routes (7 endpoints)
+- **Full CRUD plus join/leave** - Complete trip management functionality
+- **Smart participant management** - Track RSVPs with status (pending, confirmed, declined)
+- **Flexible meeting points** - Can differ from trailhead for carpooling
+- **Detailed trip planning** - Requirements, pace, and notes for clear communication
+
+### Hazard Routes (5 endpoints)
+- **Real-time safety reporting** - 7 hazard types with 4 severity levels
+- **Temporal hazards** - Auto-expiration for temporary conditions
+- **Resolution workflow** - Track who resolved hazards and when
+- **Geographic filtering** - Find hazards within map bounds
+
+### Photo Routes (6 endpoints)
+- **Multi-size image processing** - Automatic generation of thumbnail, medium, and original versions
+- **EXIF data extraction** - Automatic GPS and camera information retrieval
+- **S3 integration** - Scalable cloud storage for all photo assets
+- **Flexible associations** - Link photos to trails, POIs, or hazards
+
+---
+
+## Key Design Decisions
+
+### RESTful Conventions
+- **Nested routes where logical** - `/trails/:id/reviews` clearly shows the relationship
+- **Standard HTTP methods** - GET for reading, POST for creating, PUT for updating, DELETE for removing
+- **Predictable URL patterns** - Consistent structure across all resources
+
+### Consistent Error Handling
+- **Detailed validation errors** - Field-specific messages help developers fix issues quickly
+- **Standard HTTP status codes** - 200 for success, 400 for client errors, 500 for server errors
+- **Structured error responses** - Always return JSON with `message` and `errors` fields
+
+### Flexible Queries
+- **Pagination on all list endpoints** - Handle large datasets efficiently with page/limit parameters
+- **Multiple sort options** - newest, oldest, highest rated, most helpful
+- **Rich filtering capabilities** - Combine multiple filters for precise results
+
+### Security & Permissions
+- **JWT authentication** - Stateless, scalable authentication using Bearer tokens
+- **Role-based access** - Different permissions for regular users vs admins
+- **Resource ownership** - Users can only modify their own content (reviews, photos, etc.)
+- **Public vs authenticated endpoints** - Browse without login, contribute with account
+
+### Spatial Data Standards
+- **GeoJSON format** - Industry standard for geographic data exchange
+- **Consistent coordinate system** - WGS84 (SRID 4326) for all GPS data
+- **Multiple geometry types** - LineString for trails, Point for POIs and hazards
+- **Efficient spatial queries** - Bounding box filters for map-based searches
+
+### Performance Optimizations
+- **Selective field returns** - List views return less data than detail views
+- **Efficient pagination** - Limit default to 20 items to balance data and performance
+- **Indexed queries** - Common filters (difficulty, region) use database indexes
+- **Caching-friendly design** - GET requests are idempotent and cacheable
+
+### Developer Experience
+- **Comprehensive documentation** - Every endpoint includes request/response examples
+- **Consistent naming** - `snake_case` for JSON, predictable field names
+- **Helpful error messages** - Guide developers toward correct API usage
+- **Version-ready structure** - Easy to add `/api/v2` when needed
+
