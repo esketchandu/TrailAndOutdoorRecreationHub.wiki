@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document outlines all the API endpoints for the Trail & Outdoor Recreation Hub backend built with Flask and Python. The API follows RESTful conventions and supports full CRUD operations for trails, reviews, points of interest, and trip plans. All endpoints return JSON responses and use standard HTTP status codes.
+This document outlines all the API endpoints for the Trail & Outdoor Recreation Hub backend built with Flask and Python. The API follows RESTful conventions and supports full CRUD operations for trails, reviews, points of interest, trip plans, hazards and photos. All endpoints return JSON responses and use standard HTTP status codes.
 
 **Base URL:** `http://localhost:5000/api`
 
